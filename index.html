@@ -1,0 +1,52 @@
+<html>
+    <head>
+        <title>Course Explorer</title>
+        <style>
+            .scroll-box {
+                height: 300px;
+                overflow-y: scroll;
+            }
+            #course-list {
+                list-style-type: none; 
+                padding-left: 5px;
+                padding-right: 5px;
+            }  
+            .course-list {
+                padding: 6px 4px;
+                cursor: pointer;
+                color: #0f0671;
+                text-decoration: underline;
+            }
+            .course-list:hover {
+                background-color: white;
+            }
+        </style>
+    </head>
+    <body style = "font-family:Arial">
+        <h1 style="text-align: center;">Course Explorer</h1>
+
+        <h2 style="background-color: #cbedf5;">Load Courses (JSON)</h2>
+        <p>Please note the file must at least contain IDs for all included courses.</p>
+        <form action = "/upload" method = "post" enctype="multipart/form-data">
+            <input type = "file" id = "userUpload" name = "userUpload" accept = ".JSON, .json" />
+            <label id='error-lbl' style="color: red; font-weight: bold;"></label>
+        </form>
+        
+        <h2 style="background-color: #cbedf5;">Sort and Filter</h2>
+        <form action= "/submit" method="post" id="dropdowns">
+        </form>
+
+        <div id = "display" style = "display: flex; gap: 20px; padding: 10px; border-radius: 5px;">
+            <div style = "width: 40%; background-color: #cbedf5;">
+                <h2 style = "margin: 8px;">Courses</h2>
+                <ul id = "course-list" class = "scroll-box"></ul>
+            </div>
+            <div>
+                <h2 style = "margin: 8px;">Information</h2>
+                <p id = "course-info"></p>
+            </div>
+        </div>
+        
+        <script src='srizzo8_project2.js'></script>
+    </body>
+</html>
